@@ -901,25 +901,6 @@
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Auto-retry common filename/case variations for GitHub Pages (case-sensitive Linux)
-      const logoImg = document.getElementById('brandLogo');
-      if (logoImg) {
-        const logoFallbacks = [
-          'Arup-logo.png',
-          'Arup-Logo.png',
-          'arup-logo.PNG',
-          'arup-logo.jpeg',
-          'arup-logo.jpg',
-          'Arup-logo.PNG'
-        ];
-        let fallbackIdx = 0;
-        logoImg.addEventListener('error', function () {
-          if (fallbackIdx < logoFallbacks.length) {
-            logoImg.src = logoFallbacks[fallbackIdx++];
-          }
-        });
-      }
-
       // Theme Toggle (defaults to dark green glossy)
       const htmlEl = document.documentElement;
       const themeToggle = document.getElementById('themeToggle');
