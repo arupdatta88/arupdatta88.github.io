@@ -131,10 +131,10 @@
   <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-emerald-500/15 bg-white/85 dark:bg-obsidian-950/80 backdrop-blur-xl">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg">
-        <!-- Brand Logo Image (expects exact lowercase filename arup-logo.png in the same folder as index.html) -->
+        <!-- Brand Logo Image -->
         <img
+          id="brandLogo"
           src="arup-logo.png"
-          onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2732%27 fill=%27%2304120d%27/%3E%3Cpath d=%27M18 44L32 16L46 44M23.5 34H40.5%27 fill=%27none%27 stroke=%27%2334d399%27 stroke-width=%274.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E';"
           alt="Arup Datta"
           class="w-9 h-9 rounded-full object-cover ring-2 ring-emerald-500/40 group-hover:ring-accent-glow shadow-lg shadow-emerald-900/30 transition shrink-0"
         />
@@ -900,6 +900,25 @@
       // Dynamic footer year
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Auto-retry common filename/case variations for GitHub Pages (case-sensitive Linux)
+      const logoImg = document.getElementById('brandLogo');
+      if (logoImg) {
+        const logoFallbacks = [
+          'Arup-logo.png',
+          'Arup-Logo.png',
+          'arup-logo.PNG',
+          'arup-logo.jpeg',
+          'arup-logo.jpg',
+          'Arup-logo.PNG'
+        ];
+        let fallbackIdx = 0;
+        logoImg.addEventListener('error', function () {
+          if (fallbackIdx < logoFallbacks.length) {
+            logoImg.src = logoFallbacks[fallbackIdx++];
+          }
+        });
+      }
 
       // Theme Toggle (defaults to dark green glossy)
       const htmlEl = document.documentElement;
